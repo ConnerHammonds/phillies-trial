@@ -216,3 +216,17 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- Project-specific ---
+# Cached raw data pulls (regenerate with `python -m src.acquire`).
+# data/processed/statcast_pitcher_seasons.parquet is deliberately committed: it is
+# under 1 MB, it is the only Statcast file the modelling code actually reads, and
+# without it reproducing this analysis means re-downloading five seasons of
+# pitch-level data from Baseball Savant (hours). The 36 MB of raw pitches that
+# produce it stay ignored.
+data/raw/*
+!data/raw/primary_positions.parquet
+data/processed/*
+!data/processed/statcast_pitcher_seasons.parquet
+# Archived posterior samples (~120MB, regenerate by running the notebooks)
+outputs/*.nc
